@@ -1,0 +1,11 @@
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+scikit-learn
+pandas
+xgboost
+imbalanced-learn
+joblib
+numpy
+streamlit
+

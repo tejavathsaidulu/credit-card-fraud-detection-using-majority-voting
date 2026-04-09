@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+        <h1>Transaction History</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a> |
+            <a href="{{ url_for('history') }}">Transaction History</a> |
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        <h2>Your Transactions</h2>
+        <table>
+            <thead>
+                <tr>
+            <th>Transaction ID</th>
+            {% for i in range(1,6) %}
+                <th>Feature {{ i }}</th>
+            {% endfor %}
+            <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                    <tr>
+                        <td>{{ transaction.id }}</td>
+                        {% for i in range(1,6) %}
+                            <td>{{ getattr(transaction, 'feature' ~ i) or '' }}</td>
+                        {% endfor %}
+                        <td>{{ transaction.result }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

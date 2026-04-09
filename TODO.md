@@ -1,0 +1,1 @@
+# Fixed SQLite schema errors in streamlit_app.py\n\n- Added ALTER checks for all feature1-30 columns\n- Added ALTER checks for core columns: result, prediction, timestamp\n- Duplicate code cleaned\n\nTODO complete. Test with `streamlit run streamlit_app.py` - init_db() auto-fixes DB schema.

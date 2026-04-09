@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Card Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">  
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+        <h1>Credit Card Fraud Detection</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a> |
+            <a href="{{ url_for('history') }}">Transaction History</a> |
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        <form method="post">
+            {{ form.hidden_tag() }}
+            {{ form.num_features.label }} {{ form.num_features() }}<br><br>
+            {% for field in form.feature_fields %}
+                {{ field.label }} {{ field() }}<br><br>
+            {% endfor %}
+            {{ form.submit() }}
+        </form>
+        {% if result %}
+            <p class="result fraud-status">{{ result.upper() }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
